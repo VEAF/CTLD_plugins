@@ -22,3 +22,8 @@ simuler sa construction, en y ajoutant des objets pour obtenir un héliport "dé
    mission**, **après** le déclencheur qui charge `CTLD.lua`.
 3. La scène ajoute une caisse dans le menu *Request Equipment* de CTLD ; déployez-la comme
    n'importe quelle caisse de scène FARP.
+
+## Remarques
+
+- DCS ne permet pas de supprimer un héliport : après le repack (*Pack Equipt*), la plateforme reste
+  visible, en vue 3D et sur la carte F10. Son dépôt est vidé : le carburant repart avec la caisse.
