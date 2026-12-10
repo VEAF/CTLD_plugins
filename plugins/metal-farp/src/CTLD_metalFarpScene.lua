@@ -160,6 +160,33 @@ CTLDObjectRegistry.registerIfAbsent("Windsock", {
 -- "us carrier shooter" is already registered in the global CTLDObjectRegistry default entries.
 
 -- ====================================================================================================
+-- Leftover helipad: DCS keeps a destroyed heliport on the map, with its warehouse still stocked.
+-- Nothing removes it (destroy, a new object under the same name, moving it, world.removeJunk), so it
+-- must at least hold nothing, or the fuel carried away in the crates exists twice.
+-- ====================================================================================================
+
+-- Stands among the scene's spawned objects: the scene manager "destroys" it when, and only when, the
+-- scene is really removed. onRepack cannot empty the warehouse itself, the pack may still be refused.
+-- It comes after the helipad in that list: the airbase can still be reached in the same frame.
+local function warehouseEmptier(farpName)
+    return {
+        isExist = function() return true end,
+        destroy = function()
+            local ab = Airbase.getByName(farpName)
+            if not ab then return end
+            local w = ab:getWarehouse()
+            for liquid = 0, 3 do
+                w:setLiquidAmount(liquid, 0)
+            end
+            local inventory = w:getInventory()
+            for name in pairs(inventory and inventory.weapon or {}) do
+                w:setItem(name, 0)
+            end
+        end,
+    }
+end
+
+-- ====================================================================================================
 -- BLOCK 3 : scene model + crate descriptor
 -- ====================================================================================================
 
@@ -291,6 +318,8 @@ metalFarpScene.steps        = {
         func                     = function(ctx)
             if not ctx.spawnedObj then return false end
             ctx.scene._params.farpName = ctx.spawnedObj:getName()
+            local spawned = ctx.scene._spawnedObjs
+            spawned[#spawned + 1] = warehouseEmptier(ctx.scene._params.farpName)
             return true
         end,
     },

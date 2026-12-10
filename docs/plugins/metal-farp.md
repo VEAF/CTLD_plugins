@@ -23,3 +23,8 @@ and refuelling point.
    trigger that loads `CTLD.lua`.
 3. The scene registers a crate in the CTLD *Request Equipment* menu; deploy it like any other
    FARP scene crate.
+
+## Notes
+
+- DCS does not let a script remove a heliport: after packing (*Pack Equipt*), the platform stays
+  visible, in the 3D view and on the F10 map. Its depot is emptied: the fuel leaves with the crate.

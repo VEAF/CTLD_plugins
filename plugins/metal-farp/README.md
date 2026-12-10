@@ -31,3 +31,6 @@ Ce plugin permet via CTLD de faire apparaître un héliport métallique de faço
    *Request Equipment* de CTLD ; déployez-la comme n'importe quelle caisse de scène FARP.
 
 ## Remarques
+
+- DCS ne permet pas de supprimer un héliport : après le repack (*Pack Equipt*), la plateforme reste
+  visible, en vue 3D et sur la carte F10. Son dépôt est vidé : le carburant repart avec la caisse.
