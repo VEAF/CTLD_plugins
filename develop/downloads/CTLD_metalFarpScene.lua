@@ -9,6 +9,8 @@
 --
 -- Layout (all offsets from trigger unit position):
 --   NOTE: delayAfterPreviousStep on step N = time before step N+1 starts.
+--   Times are from t0. This table is the only timeline in this file; tests/metal_farp_timeline_spec.lua
+--   holds the same times and fails when a delay changes.
 --   Fuel truck              —  0.0 s
 --   Repair truck            —  0.0 s
 --   Tent                    —  0.0 s  (delay=0.5 -> crane at 0.5 s)
@@ -18,10 +20,10 @@
 --   FG_small_Helipad heliport           — 25.5 s (58 m / 0°, delay=5 -> crane gone at 30.5 s)
 --   [destroy Tower Crane]               — 30.5 s (delay=0 -> ammo immediately)
 --   Ammo cargo              — 30.5 s
---   M92 light panel         — 35.0 s  alt+4 m
+--   M92 light panel         — 30.5 s  alt+4 m (delay=4.5 -> windsock at 35.0 s)
 --   Windsock                — 35.0 s
 --   Carrier Seaman          — 35.0 s
---   Warehouse stocking      — 40.0 s  10 000 L x 4 fuel types
+--   Warehouse stocking      — 35.0 s  10 000 L x 4 fuel types
 --
 -- Dependencies: CTLDObjectRegistry, CTLDSceneManager, CTLDUtils
 -- ====================================================================================================
@@ -239,7 +241,7 @@ metalFarpScene.crate        = {
 metalFarpScene.steps        = {
 
     -- ----------------------------------------------------------------
-    -- Step 1: Fuel truck — right side under tent (t0 + 0 s).
+    -- Step 1: Fuel truck — right side under tent.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 60, angle = 342.5 },
@@ -258,7 +260,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 2: Repair truck — left side under tent (t0 + 0 s).
+    -- Step 2: Repair truck — left side under tent.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 61, angle = 340.5 },
@@ -269,7 +271,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 3: Tent — over both trucks (t0 + 0.5 s).
+    -- Step 3: Tent — over both trucks.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 61, angle = 341 },
@@ -280,8 +282,8 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 4: Tower Crane — construction prop, ~10 m right of pad
-    -- as seen from the cockpit (t0 + 5.5 s).
+    -- Step 4: Tower Crane — construction prop, ~20 m right of pad
+    -- as seen from the cockpit.
     -- Reference saved in scene._params for later destruction.
     -- ----------------------------------------------------------------
     {
@@ -300,7 +302,7 @@ metalFarpScene.steps        = {
 
     -- ----------------------------------------------------------------
     -- Step 5: FG_small_Helipad_Under_Construction — visual construction
-    -- phase, same footprint as the final pad (t0 + 10.5 s).
+    -- phase, same footprint as the final pad.
     -- Reference saved in scene._params for destruction in step 6.
     -- ----------------------------------------------------------------
     {
@@ -319,7 +321,7 @@ metalFarpScene.steps        = {
 
     -- ----------------------------------------------------------------
     -- Step 6: Destroy FG_small_Helipad_Under_Construction — end of
-    -- construction animation (t0 + 25.5 s). delay=0 → helipad spawns
+    -- construction animation. delay=0 → helipad spawns
     -- immediately after this step.
     -- ----------------------------------------------------------------
     {
@@ -336,7 +338,7 @@ metalFarpScene.steps        = {
 
     -- ----------------------------------------------------------------
     -- Step 7: FG_small_Helipad heliport — finished pad revealed immediately
-    -- after UC destruction (t0 + 30.5 s).
+    -- after UC destruction.
     -- critical=true: abort if DCS refuses the helipad. This does not detect a missing
     -- mod (DCS returns an object anyway): step 1 does.
     -- Saves the spawned airbase name for the warehouse-stocking step.
@@ -359,7 +361,7 @@ metalFarpScene.steps        = {
 
     -- ----------------------------------------------------------------
     -- Step 8: Destroy Tower Crane — construction prop removed 5 s
-    -- after the finished pad appears (t0 + 30.5 s). delay=0 here because
+    -- after the finished pad appears. delay=0 here because
     -- the 5 s gap is carried by step 7's delayAfterPreviousStep.
     -- ----------------------------------------------------------------
     {
@@ -375,7 +377,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 9: Ammo cargo (t0 + 35.5 s).
+    -- Step 9: Ammo cargo.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 75, angle = 346 },
@@ -386,7 +388,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 10: M92 light panel at tent height (t0 + 40 s).
+    -- Step 10: M92 light panel at tent height.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 75, angle = 355 },
@@ -397,7 +399,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 11: Windsock near the light, same timing (t0 + 40 s).
+    -- Step 11: Windsock near the light.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 73, angle = 346 },
@@ -408,7 +410,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 12: Carrier Seaman on the helipad (t0 + 40 s).
+    -- Step 12: Carrier Seaman on the helipad.
     -- ----------------------------------------------------------------
     {
         polar                    = { distance = 67, angle = 2 },
@@ -419,7 +421,7 @@ metalFarpScene.steps        = {
     },
 
     -- ----------------------------------------------------------------
-    -- Step 13: Stock warehouse + completion message (t0 + 45 s).
+    -- Step 13: Stock warehouse + completion message.
     -- Fills all fuel types so aircraft can refuel/rearm at this point.
     -- ----------------------------------------------------------------
     {
