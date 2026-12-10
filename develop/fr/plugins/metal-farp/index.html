@@ -702,6 +702,11 @@ simuler sa construction, en y ajoutant des objets pour obtenir un héliport "dé
 <ul>
 <li>DCS ne permet pas de supprimer un héliport : après le repack (<em>Pack Equipt</em>), la plateforme reste
   visible, en vue 3D et sur la carte F10. Son dépôt est vidé : le carburant repart avec la caisse.</li>
+<li>Si le serveur n'a pas le mod <code>FG_small_Helipad</code>, rien n'est déployé et un message le dit ;
+  <em>Pack Equipt</em> rend la caisse. Le script ne peut pas détecter un mod absent chez un seul client.</li>
+<li>Une plateforme <code>FG_small_Helipad</code> posée n'importe où sur la carte dans l'éditeur de mission inscrit le mod
+  dans les modules requis de la mission ; créée par le script seul, elle ne l'y inscrit pas. Annoncez aussi
+  le mod aux joueurs.</li>
 </ul>
 
 
