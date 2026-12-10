@@ -76,22 +76,20 @@ Repeat until satisfied.
 
 | t (approx.) | What you should see |
 |-------------|---------------------|
-| t+0 s       | Fuel truck + repair truck appear near the tent area |
-| t+0.5 s     | FARP Tent covers the trucks |
-| t+5.5 s     | Tower Crane appears ~10 m to the right of the pad zone |
-| t+10.5 s    | FG_small_Helipad_Under_Construction materialises under the crane |
-| t+30.5 s    | Under-construction helipad disappears; finished FG_small_Helipad revealed |
-| t+35.5 s    | Tower Crane disappears; ammo cargo spawns |
-| t+40 s      | M92 light panel, windsock, and carrier seaman appear |
-| t+45 s      | On-screen message "Metal FARP Deployment … Complete!" — FARP is now operational |
+| t+0 s       | Fuel truck, repair truck and the FARP tent covering them |
+| t+0.5 s     | Tower Crane appears ~20 m to the right of the pad zone |
+| t+5.5 s     | FG_small_Helipad_Under_Construction materialises under the crane |
+| t+25.5 s    | Under-construction helipad disappears; finished FG_small_Helipad revealed |
+| t+30.5 s    | Tower Crane disappears; ammo cargo and M92 light panel appear |
+| t+35 s      | Windsock and carrier seaman appear; on-screen message "Metal FARP Deployment … Complete!" |
 
 ---
 
 ## Notes
 
-- Positions (crane at 59 m / 10°, pads at 58 m / 0°) are tuned visually.
+- Positions (crane at 59 m / 20°, pads at 58 m / 0°) are tuned visually.
   Adjust `polar` values in `CTLD_metalFarpScene.lua` and iterate.
 - `cleanup.lua` sweeps **all** coalitions and object categories — it is safe
   to use for any plugin, not just Metal FARP.
-- The warehouse is stocked at t+45 s; until then the helipad exists but
-  carries no fuel.
+- The scene stocks the warehouse at t+35 s, 9.5 s after the finished helipad
+  appears.
