@@ -34,3 +34,8 @@ Ce plugin permet via CTLD de faire apparaître un héliport métallique de faço
 
 - DCS ne permet pas de supprimer un héliport : après le repack (*Pack Equipt*), la plateforme reste
   visible, en vue 3D et sur la carte F10. Son dépôt est vidé : le carburant repart avec la caisse.
+- Si le serveur n'a pas le mod `FG_small_Helipad`, rien n'est déployé et un message le dit ;
+  *Pack Equipt* rend la caisse. Le script ne peut pas détecter un mod absent chez un seul client.
+- Une plateforme `FG_small_Helipad` posée n'importe où sur la carte dans l'éditeur de mission inscrit le mod
+  dans les modules requis de la mission ; créée par le script seul, elle ne l'y inscrit pas. Annoncez aussi
+  le mod aux joueurs.

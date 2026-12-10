@@ -45,6 +45,12 @@ ctld.i18n["fr"]["--- Metal FARP Deployment by %1 : Complete! ---"] = "--- Déplo
 ctld.i18n["es"]["--- Metal FARP Deployment by %1 : Complete! ---"] = "--- Despliegue FARP Metal por %1 : ¡Completo! ---"
 ctld.i18n["ko"]["--- Metal FARP Deployment by %1 : Complete! ---"] = "--- %1에 의한 메탈 FARP 배치 완료! ---"
 
+local MISSING_MOD = "Metal FARP: the FG_small_Helipad mod is missing, nothing was deployed. Pack Equipt gives the crate back."
+ctld.i18n["en"][MISSING_MOD] = MISSING_MOD
+ctld.i18n["fr"][MISSING_MOD] = "FARP Métal : le mod FG_small_Helipad est absent, rien n'a été déployé. Pack Equipt rend la caisse."
+ctld.i18n["es"][MISSING_MOD] = "FARP Metal: falta el mod FG_small_Helipad, no se ha desplegado nada. Pack Equipt devuelve la caja."
+ctld.i18n["ko"][MISSING_MOD] = "메탈 FARP: FG_small_Helipad 모드가 없어 아무것도 배치되지 않았습니다. Pack Equipt로 화물을 되돌려 받을 수 있습니다."
+
 -- ====================================================================================================
 -- BLOCK 2 : Registry entries required by this scene.
 -- registerIfAbsent() is a no-op when the key already exists.
@@ -187,6 +193,25 @@ local function warehouseEmptier(farpName)
 end
 
 -- ====================================================================================================
+-- Mod check. DCS returns an object, and creates an airbase, for a "Heliports" type it does not know:
+-- the helipad step cannot tell that the mod is missing. A "Fortifications" type is refused, so the
+-- construction pad is spawned at the pad's place and removed at once, before anything is deployed.
+-- ====================================================================================================
+
+local PAD_DISTANCE = 58 -- m ahead, as in the helipad steps
+
+local function modIsInstalled(scene)
+    local probe = CTLDObjectRegistry.spawnObject("FG_small_Helipad_Under_Construction",
+        scene._coalitionId, scene._countryId,
+        scene._refX + PAD_DISTANCE * math.cos(scene._refHdgRad),
+        scene._refZ + PAD_DISTANCE * math.sin(scene._refHdgRad),
+        scene._refHdgRad)
+    if not probe then return false end
+    probe:destroy()
+    return true
+end
+
+-- ====================================================================================================
 -- BLOCK 3 : scene model + crate descriptor
 -- ====================================================================================================
 
@@ -222,6 +247,14 @@ metalFarpScene.steps        = {
         relativeHeadingInDegrees = 90,
         relativeAltitudeInMeters = 0,
         registryKey              = "Fuel_Truck",
+        preFunc                  = function(ctx)
+            if modIsInstalled(ctx.scene) then return end
+            trigger.action.outText(ctld.tr(MISSING_MOD), 20)
+            ctx.scene:abort("FG_small_Helipad mod not installed")
+            -- An aborted scene never completes: run its completion callback, which rebuilds the
+            -- crate menus, so that "Pack Equipt" lists this scene right away.
+            if ctx.scene._onComplete then ctx.scene._onComplete(ctx.scene) end
+        end,
     },
 
     -- ----------------------------------------------------------------
@@ -304,8 +337,8 @@ metalFarpScene.steps        = {
     -- ----------------------------------------------------------------
     -- Step 7: FG_small_Helipad heliport — finished pad revealed immediately
     -- after UC destruction (t0 + 30.5 s).
-    -- critical=true: if the mod is absent the helipad cannot spawn;
-    -- abort the whole scene rather than deploying equipment with no pad.
+    -- critical=true: abort if DCS refuses the helipad. This does not detect a missing
+    -- mod (DCS returns an object anyway): step 1 does.
     -- Saves the spawned airbase name for the warehouse-stocking step.
     -- ----------------------------------------------------------------
     {

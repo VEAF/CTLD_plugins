@@ -28,3 +28,7 @@ and refuelling point.
 
 - DCS does not let a script remove a heliport: after packing (*Pack Equipt*), the platform stays
   visible, in the 3D view and on the F10 map. Its depot is emptied: the fuel leaves with the crate.
+- If the server does not have the `FG_small_Helipad` mod, nothing is deployed and a message says so;
+  *Pack Equipt* gives the crate back. The script cannot detect a mod missing on one client only.
+- One `FG_small_Helipad` pad placed anywhere on the map in the Mission Editor lists the mod in the mission's
+  required modules; a pad spawned by the script alone does not. Tell the players about the mod too.
