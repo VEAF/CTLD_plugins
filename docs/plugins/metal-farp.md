@@ -30,5 +30,5 @@ and refuelling point.
   visible, in the 3D view and on the F10 map. Its depot is emptied: the fuel leaves with the crate.
 - If the server does not have the `FG_small_Helipad` mod, nothing is deployed and a message says so;
   *Pack Equipt* gives the crate back. The script cannot detect a mod missing on one client only.
-- To have DCS refuse clients without the mod, place one `FG_small_Helipad` pad anywhere on the map in the
-  Mission Editor: the mod then becomes required. Spawned by the script alone, it is not.
+- One `FG_small_Helipad` pad placed anywhere on the map in the Mission Editor lists the mod in the mission's
+  required modules; a pad spawned by the script alone does not. Tell the players about the mod too.
